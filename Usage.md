@@ -75,3 +75,53 @@ nomad
 ### Kubernetes
 
 Kubernetes
+
+<a name="bash" />
+
+### Bash
+
+<a name="bash-auto-token" />
+
+#### Automatically Getting A Token
+
+Automatically Getting A Token
+
+[Back to top](#top)
+
+<a name="bash-enterprise" />
+
+#### Enterprise Scope
+
+enterprise scope
+
+[Back to top](#top)
+
+<a name="bash-org-runner" />
+
+#### Org Runner
+
+org runners
+
+[Back to top](#top)
+
+<a name="bash-per-repo" />
+
+#### Per-Repo Runner
+
+per repo runner
+
+[Back to top](#top)
+
+<a name="bash-shell-wrapper" />
+
+#### Shell Wrapper
+
+Shell wrapper
+
+[Back to top](#top)
+
+<a name="bash-reusage" />
+
+#### Reusage
+
+reusage

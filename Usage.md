@@ -390,6 +390,8 @@ docker run -d --restart always --name github-runner \
   myoung34/github-runner:latest
 ```
 
+[Back to top](#top)
+
 <a name="bash-proxy-support" />
 
 #### Proxy Support
@@ -404,3 +406,6 @@ docker run -d --restart always --name github-runner \
   -e RUNNER_NAME_PREFIX="myrunner" \
   # ...
   myoung34/github-runner:latest
+```
+
+[Back to top](#top)

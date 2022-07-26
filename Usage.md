@@ -6,6 +6,7 @@
     - [Token scope](#token-scope)
     - [Systemd](#systemd)
     - [Ephemeral Runners](#ephemeral)
+    - [Non-Root](#non-root)
   - [Actions workflow](#actions)
   - [Docker-compose](#docker-compose)
   - [Nomad](#nomad)
@@ -110,6 +111,27 @@ To achieve the same resilience in a self-hosted runner:
   4. wrap the container execution in a system service that restarts (to start a fresh container after each job)
 
 [Back to top](#top)
+
+<a name="non-root" />
+
+#### Non-Root Runners
+
+This container supports running the **process** as non-root by default.
+
+The default user is `runner` with uid `1001` and gid `121`
+
+The behavior is: entrypoint runs as `root` and uses `gosu` to run the runner process as `runner`
+This means the process **not the container** runs as runner.
+
+If you'd like to run the whole container as non-root:
+
+* Ensure `RUNNER_WORKDIR` is either not provided (`/_work` by default) or permissions are correct. the `runner` user cannot change a directories permissions in entrypoint.sh that it does not have access to
+* add `-u runner` or `-u 1001` to the docker command. In k8s this would be `securityContext.runAsUser`. Nomad, etc would all do this differently.
+
+
+[Back to top](#top)
+
+
 
 <a name="actions" />
 

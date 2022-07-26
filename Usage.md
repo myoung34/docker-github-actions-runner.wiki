@@ -6,7 +6,7 @@
     - [Token scope](#token-scope)
     - [Systemd](#systemd)
     - [Ephemeral Runners](#ephemeral)
-    - [Non-Root](#non-root)
+    - [Non-Root](#non-root-runners)
   - [Actions workflow](#actions)
   - [Docker-compose](#docker-compose)
   - [Nomad](#nomad)

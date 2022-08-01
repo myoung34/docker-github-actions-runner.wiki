@@ -112,19 +112,24 @@ To achieve the same resilience in a self-hosted runner:
 
 [Back to top](#top)
 
-<a name="non-root" />
+<a name="non-root-runners" />
 
 #### Non-Root Runners
 
-This container supports running the **process** as non-root by default.
+This project runs the container as `root` by default.
 
-The default user is `runner` with uid `1001` and gid `121`
+Running as non-root is non-default behavior that is supported via an  environment variable `RUN_AS_ROOT`. Default value is `true`.
 
-The behavior is: entrypoint runs as `root` and uses `gosu` to run the runner process as `runner`
-This means the process **not the container** runs as runner.
+* If `true`: preserve old behavior and run as root
+* If `true` and user is provided with `-u` (or any orchestrator equiv): error and exit
+* if `false`: run container as root and assume `runner` user via gosu
+* if `false` and user is provided with `-u` (or any orchestrator equiv): run entire container as `runner` user
+
+The runner user is `runner` with uid `1001` and gid `121`
 
 If you'd like to run the whole container as non-root:
 
+* Set the environment variable `RUN_AS_ROOT` to `false`
 * Ensure `RUNNER_WORKDIR` is either not provided (`/_work` by default) or permissions are correct. the `runner` user cannot change a directories permissions in entrypoint.sh that it does not have access to
 * add `-u runner` or `-u 1001` to the docker command. In k8s this would be `securityContext.runAsUser`. Nomad, etc would all do this differently.
 

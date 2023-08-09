@@ -39,6 +39,8 @@ Creating GitHub personal access token (PAT) for using by self-hosted runner make
 * notifications
 * workflow
 
+To use the runner you will need to enable the [organization_self_hosted_runners](https://docs.github.com/en/rest/actions/self-hosted-runners?apiVersion=2022-11-28) permission with read and write
+
 [Back to top](#top)
 
 <a name="systemd" />

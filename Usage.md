@@ -248,7 +248,7 @@ spec:
       volumes:
       - name: dockersock
         hostPath:
-          path: /var/run/docker.sock
+          path: /var/run/docker.sock  #or the containerd socker
       - name: workdir
         hostPath:
           path: /tmp/github-runner-your-repo
@@ -256,18 +256,19 @@ spec:
       - name: runner
         image: myoung34/github-runner:latest
         env:
+        - name: START_DOCKER_SERVICE
+          value: "true"
         - name: ACCESS_TOKEN
-          value: foo-access-token
+          valueFrom:
+            secretKeyRef:
+              name: actions-runner
+              key: ACCESS_TOKEN
         - name: RUNNER_SCOPE
           value: "org"
         - name: ORG_NAME
           value: octokode
         - name: LABELS
           value: my-label,other-label
-        - name: RUNNER_TOKEN
-          value: footoken
-        - name: REPO_URL
-          value: https://github.com/your-account/your-repo
         - name: RUNNER_NAME_PREFIX
           value: foo
         - name: RUNNER_NAME
@@ -280,9 +281,18 @@ spec:
           value: my-group
         volumeMounts:
         - name: dockersock
-          mountPath: /var/run/docker.sock
+          mountPath: /var/run/docker.sock #or the containerd socker
         - name: workdir
           mountPath: /tmp/github-runner-your-repo
+        securityContext:
+          privileged: true # Required if you're enabling docker
+        resources:
+          limits:
+            cpu: 2
+            memory: 512Mi
+          requests:
+            cpu: 2
+            memory: 256Mi
 ```
 
 <a name="bash" />

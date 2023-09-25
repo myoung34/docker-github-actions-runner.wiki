@@ -10,7 +10,7 @@
   - [Actions workflow](#actions)
   - [Docker-compose](#docker-compose)
   - [Nomad](#nomad)
-  - [Kubernetes](#nomad)
+  - [Kubernetes](#kubernetes)
   - [Bash](#bash)
     - [Automatically getting a token](#bash-auto-token)
     - [Enterprise Scope](#bash-enterprise)
@@ -246,9 +246,9 @@ spec:
         app: actions-runner
     spec:
       volumes:
-      - name: dockersock
+      - name: containerdsock
         hostPath:
-          path: /var/run/docker.sock  #or the containerd socker
+          path: /run/containerd/containerd.sock
       - name: workdir
         hostPath:
           path: /tmp/github-runner-your-repo
@@ -280,8 +280,8 @@ spec:
         - name: RUNNER_GROUP
           value: my-group
         volumeMounts:
-        - name: dockersock
-          mountPath: /var/run/docker.sock #or the containerd socker
+        - name: containerdsock
+          mountPath: /run/containerd/containerd.sock
         - name: workdir
           mountPath: /tmp/github-runner-your-repo
         securityContext:

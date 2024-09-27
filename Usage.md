@@ -7,6 +7,7 @@
     - [Systemd](#systemd)
     - [Ephemeral Runners](#ephemeral)
     - [Non-Root](#non-root-runners)
+    - [Modifications (Software, configuration, etc)](#modifications)
   - [Actions workflow](#actions)
   - [Docker-compose](#docker-compose)
   - [Nomad](#nomad)
@@ -138,7 +139,65 @@ If you'd like to run the whole container as non-root:
 
 [Back to top](#top)
 
+<a name="modifications" />
 
+#### Modifications (Software, configuration, etc)
+
+## Customizing the Image ##
+
+The runner image can be customized by modifying the [config.json](https://github.com/myoung34/docker-github-actions-runner/tree/master/build/config.json) file.
+
+### User and Group IDs ###
+
+If a specific user and group ID are required to align with a user on the host,
+they can be set by modifying the `user-id` and `group-id` fields:
+
+```json
+{
+  "user": {
+    "user-id": 1001,
+    "group-id": 121
+  }
+}
+```
+
+### Installed Software ###
+
+Packages can be added or removed from the image by changing the `install` field.
+An example is the following:
+
+```json
+{
+  "install": [
+    {
+      "category": "sdks",
+      "source": "apt",
+      "packages": [
+        "nodejs",
+        "python3",
+        "openjdk-21-jdk"
+      ]
+    },
+    {
+      "category": "clis",
+      "source": "script",
+      "packages": [
+        "aws-cli",
+        "github-cli"
+      ]
+    }
+]
+}
+```
+
+The `category` name is arbitrary and is used only to document related packages together.
+Any number of packages can be specified in each category.
+
+Sources:
+- For `apt`-sourced packages, any package can be installed for the sources configured in [sources.sh](https://github.com/myoung34/docker-github-actions-runner/tree/master/build/sources.sh).
+- For `script`-sourced packages, a function must exist in [tools.sh](https://github.com/myoung34/docker-github-actions-runner/tree/master/build/tools.sh) with the name `install_<package>`.
+
+[Back to top](#top)
 
 <a name="actions" />
 

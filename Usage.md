@@ -143,11 +143,11 @@ If you'd like to run the whole container as non-root:
 
 #### Modifications (Software, configuration, etc)
 
-## Customizing the Image ##
+##### Customizing the Image #####
 
 The runner image can be customized by modifying the [config.json](https://github.com/myoung34/docker-github-actions-runner/tree/master/build/config.json) file.
 
-### User and Group IDs ###
+###### User and Group IDs ######
 
 If a specific user and group ID are required to align with a user on the host,
 they can be set by modifying the `user-id` and `group-id` fields:
@@ -161,7 +161,7 @@ they can be set by modifying the `user-id` and `group-id` fields:
 }
 ```
 
-### Installed Software ###
+###### Installed Software ######
 
 Packages can be added or removed from the image by changing the `install` field.
 An example is the following:

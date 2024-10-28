@@ -233,7 +233,8 @@ services:
       RUNNER_NAME: example-name
       RUNNER_TOKEN: someGithubTokenHere
       RUNNER_WORKDIR: /tmp/runner/work
-      RUNNER_GROUP: my-group
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /runner/data # Required for persistence
+      RUNNER_GROUP: my-group # github enterprise only
       RUNNER_SCOPE: 'repo'
       LABELS: linux,x64,gpu
     security_opt:
@@ -241,6 +242,7 @@ services:
       - label:disable
     volumes:
       - '/var/run/docker.sock:/var/run/docker.sock'
+      - '/runner/data:/runner/data' # required for persistence
       - '/tmp/runner:/tmp/runner'
       # note: a quirk of docker-in-docker is that this path
       # needs to be the same path on host and inside the container,

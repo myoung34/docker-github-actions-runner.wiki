@@ -4,6 +4,7 @@
 
   - [Notes](#notes)
     - [Token scope](#token-scope)
+    - [Org runners](#org-runners)
     - [Systemd](#systemd)
     - [Ephemeral Runners](#ephemeral)
     - [Non-Root](#non-root-runners)
@@ -44,7 +45,14 @@ To use the runner you will need to enable the [organization_self_hosted_runners]
 
 [Back to top](#top)
 
-<a name="systemd" />
+<a name="token-scope" />
+
+#### Org Runners
+<a name="org-runners" />
+
+Note that if an org runner needs to be available there may be some settings to toggle such as Allow Public Repositories below.
+
+![image](https://github.com/user-attachments/assets/dc880364-3616-483b-99f1-c17e2f94a36d)
 
 #### Systemd
 

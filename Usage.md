@@ -5,6 +5,7 @@
   - [Notes](#notes)
     - [Token scope](#token-scope)
     - [Org runners](#org-runners)
+    - [Org runner as a Github App](#org-runner-github-app)
     - [Systemd](#systemd)
     - [Ephemeral Runners](#ephemeral)
     - [Non-Root](#non-root-runners)
@@ -53,6 +54,31 @@ To use the runner you will need to enable the [organization_self_hosted_runners]
 Note that if an org runner needs to be available there may be some settings to toggle such as Allow Public Repositories below.
 
 ![image](https://github.com/user-attachments/assets/dc880364-3616-483b-99f1-c17e2f94a36d)
+
+#### Org Runner As a Github App
+<a name="org-runner-github-app" />
+
+Prerequisites:
+
+* [Create a github app and give it a name](https://docs.github.com/en/apps/creating-github-apps), but make sure the org owns the app
+  * Add the permissions in the app for Repository permissions -> Actions (read and write), Organization permissions -> admin (read and write), and Organization permissions -> self hosted runners (read and write)
+* Install the app to your organization, you should see it in `https://github.com/organizations/{Your organization}/settings/installations` and make sure it has access to all repositories or the one ones you wish to use
+* Make note of the application id on the application itself, such as `1313114`
+* Generate a private key, you'll need the raw contents in PEM format
+
+Next, run something similar to:
+
+```
+export _PRIVATE_KEY_CONTENTS=$(cat ~/Downloads/366b70228e3f46adab23cc16ce5a3cf5.2025-05-23.private-key.pem)
+docker run -it \
+  -e RUNNER_NAME=testing-an-app \
+  -e APP_ID=1313114 \
+  -e APP_PRIVATE_KEY="${_PRIVATE_KEY_CONTENTS}" \
+  -e APP_LOGIN=OctoKode \
+  -e RUNNER_SCOPE=org \
+  -e ORG_NAME=OctoKode \
+  ghcr.io/myoung34/docker-github-actions-runner:latest
+```
 
 #### Systemd
 

@@ -61,7 +61,7 @@ Note that if an org runner needs to be available there may be some settings to t
 Prerequisites:
 
 * [Create a github app and give it a name](https://docs.github.com/en/apps/creating-github-apps), but make sure the org owns the app
-  * Add the permissions in the app for Repository permissions -> Actions (read and write), Organization permissions -> admin (read and write), and Organization permissions -> self hosted runners (read and write)
+  * Add the permissions in the app for `Actions - Read-only`, `Administration - Read & Write`, `Metadata - Read-only`. If using this with an organization runner, add `Actions - Read-only` and `Metadata - Read-only` for organization permissions.
 * Install the app to your organization, you should see it in `https://github.com/organizations/{Your organization}/settings/installations` and make sure it has access to all repositories or the one ones you wish to use
 * Make note of the application id on the application itself, such as `1313114`
 * Generate a private key, you'll need the raw contents in PEM format
